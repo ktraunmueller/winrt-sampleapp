@@ -24,7 +24,10 @@ final class SettingsPage: StackPanel {
             buttons.items.append(title)
         }
         buttons.selectedIndex = 0
-        buttons.selectionChanged.addHandler { [unowned buttons] _, _ in
+        buttons.selectionChanged.addHandler { [weak buttons] _, _ in
+            guard let buttons else {
+                return
+            }
             let index = Int(buttons.selectedIndex)
             // The selection is briefly empty while it moves to another button.
             guard Self.themes.indices.contains(index) else {

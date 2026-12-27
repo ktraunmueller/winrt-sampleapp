@@ -76,8 +76,8 @@ struct TaskListTests {
 
     @Test func observerSeesTheChangedList() {
         var observedTitles: [String] = []
-        list.addObserver { [unowned list] in
-            observedTitles = list.tasks.map(\.title)
+        list.addObserver { [weak list] in
+            observedTitles = list?.tasks.map(\.title) ?? []
         }
         list.add(title: "Milk")
         #expect(observedTitles == ["Milk"])

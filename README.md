@@ -3,7 +3,7 @@
 A small native Windows app written entirely in Swift. It uses WinUI 3, and is meant as a starting point for your own
 app, or to look up how something is done. There is no C++, C# or XAML in it: the user interface is built in Swift code.
 
-<img src="Docs/screenshot.png" width="800" alt="The sample app, showing a task list next to its navigation pane">
+<img src="Docs/screenshot.png" width="800" alt="The sample app, showing common controls next to its navigation pane">
 
 It shows how to:
 
@@ -39,8 +39,7 @@ This is an independent project, which is neither affiliated with nor endorsed by
 - Visual Studio 2022 or its Build Tools, with the C++ build tools for your processor (x64 or ARM64) and a Windows 11 SDK
 - [CMake](https://cmake.org) 3.29 or later, and [Ninja](https://ninja-build.org)
 
-The sample was tested with a development version of Swift 6.4.4, CMake 4.0, Ninja 1.12 and Windows 11 on x64. The build
-is set up for ARM64 as well.
+The sample was tested with a development version of Swift 6.4.4, CMake 4.0, Ninja 1.12 and Windows 11, on x64 and ARM64.
 
 Set the environment variable `SWIFT_TOOLCHAIN_PATH` to the `usr` folder of your Swift toolchain, for example
 `C:\Swift\Toolchains\6.4.0+Asserts\usr`. For the UI tests, `SDKROOT` must be set too, which the Swift installer does.

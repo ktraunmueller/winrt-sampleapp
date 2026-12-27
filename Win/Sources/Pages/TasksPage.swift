@@ -106,7 +106,10 @@ final class TasksPage: StackPanel {
         let checkBox = CheckBox()
         // Unlike a plain string, this wraps long titles.
         checkBox.content = makeText(task.title)
-        checkBox.click.addHandler { [taskList, unowned checkBox] _, _ in
+        checkBox.click.addHandler { [taskList, weak checkBox] _, _ in
+            guard let checkBox else {
+                return
+            }
             taskList.setCompleted(checkBox.isChecked == true, taskID: task.id)
         }
         checkBoxes.append((taskID: task.id, checkBox: checkBox))

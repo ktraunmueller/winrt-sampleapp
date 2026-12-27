@@ -38,7 +38,10 @@ final class ControlsPage: StackPanel {
         let textBox = TextBox()
         textBox.placeholderText = "Type something"
         textBox.width = 240
-        textBox.textChanged.addHandler { [unowned textBox] _, _ in
+        textBox.textChanged.addHandler { sender, _ in
+            guard let textBox = sender as? TextBox else {
+                return
+            }
             output.text = String(textBox.text.reversed())
         }
         textBox.header = "Text box"
@@ -48,7 +51,10 @@ final class ControlsPage: StackPanel {
     private func makeToggleExample() -> FrameworkElement {
         let output = makeText("The switch is off")
         let toggle = ToggleSwitch()
-        toggle.toggled.addHandler { [unowned toggle] _, _ in
+        toggle.toggled.addHandler { sender, _ in
+            guard let toggle = sender as? ToggleSwitch else {
+                return
+            }
             output.text = "The switch is \(toggle.isOn ? "on" : "off")"
         }
         toggle.header = "Toggle switch"
@@ -75,7 +81,10 @@ final class ControlsPage: StackPanel {
         for fruit in fruits {
             comboBox.items.append(fruit)
         }
-        comboBox.selectionChanged.addHandler { [unowned comboBox] _, _ in
+        comboBox.selectionChanged.addHandler { sender, _ in
+            guard let comboBox = sender as? ComboBox else {
+                return
+            }
             let index = Int(comboBox.selectedIndex)
             output.text = fruits.indices.contains(index) ? "Selected: \(fruits[index])" : "Nothing selected"
         }

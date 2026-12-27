@@ -8,9 +8,9 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
-        "CMAKE_C_COMPILER": "$env{SWIFT_TOOLCHAIN_PATH}/bin/clang.exe",
-        "CMAKE_Swift_COMPILER": "$env{SWIFT_TOOLCHAIN_PATH}/bin/swiftc.exe",
-        "CMAKE_RC_COMPILER": "$env{SWIFT_TOOLCHAIN_PATH}/bin/llvm-rc.exe"
+        "CMAKE_C_COMPILER": { "type": "FILEPATH", "value": "$env{SWIFT_TOOLCHAIN_PATH}/bin/clang.exe" },
+        "CMAKE_Swift_COMPILER": { "type": "FILEPATH", "value": "$env{SWIFT_TOOLCHAIN_PATH}/bin/swiftc.exe" },
+        "CMAKE_RC_COMPILER": { "type": "FILEPATH", "value": "$env{SWIFT_TOOLCHAIN_PATH}/bin/llvm-rc.exe" }
       }
     },
     {
