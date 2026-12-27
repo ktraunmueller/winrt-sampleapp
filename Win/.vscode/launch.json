@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb-dap",
+      "request": "launch",
+      "name": "Debug SampleApp",
+      "program": "${workspaceFolder}/build/SampleApp.exe",
+      "cwd": "${workspaceFolder}/build",
+      "debugAdapterExecutable": "${env:SWIFT_TOOLCHAIN_PATH}\\bin\\lldb-dap.exe"
+    }
+  ]
+}

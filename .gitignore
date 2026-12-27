@@ -1,0 +1,7 @@
+.DS_Store
+.build/
+build/
+.installer/
+*.msix
+*.pfx
+*.cer
